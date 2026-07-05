@@ -3,13 +3,14 @@
 [![GitHub Release](https://img.shields.io/github/v/release/prepkg/ninja)](https://github.com/prepkg/ninja/releases/latest)
 [![License](https://img.shields.io/github/license/prepkg/ninja)](https://github.com/prepkg/ninja/blob/master/LICENSE)
 
-This repository provides precompiled [Ninja](https://github.com/ninja-build/ninja) binaries for Linux, Windows, and
-macOS. The Linux binaries are compiled with the [GCC Toolchain](https://github.com/prepkg/gcc-toolchain) targeting
-older glibc versions and musl, ensuring compatibility across a wide range of Linux distributions. The Windows
-binaries are compiled with MSVC and statically linked against the MSVC runtime, so the Visual C++ Redistributable is
-not required to run them. The macOS binaries are compiled with Clang for Apple Silicon (aarch64), targeting macOS
-11.0 (Big Sur) and later. GitHub CI workflows are used to automate the build process: pipelines run daily, but new
-builds are triggered only when a new Ninja release is available.
+This repository provides precompiled [Ninja](https://github.com/ninja-build/ninja) binaries for Linux, Windows,
+macOS, and FreeBSD. The Linux binaries are compiled with the [GCC Toolchain](https://github.com/prepkg/gcc-toolchain)
+targeting older glibc versions and musl, ensuring compatibility across a wide range of Linux distributions. The
+Windows binaries are compiled with MSVC and statically linked against the MSVC runtime, so the Visual C++
+Redistributable is not required to run them. The macOS binaries are compiled with Clang for Apple Silicon (aarch64),
+targeting macOS 11.0 (Big Sur) and later. The FreeBSD binaries are compiled with Clang targeting FreeBSD 13.5 and later.
+GitHub CI workflows are used to automate the build process: pipelines run daily, but new builds are triggered only when
+a new Ninja release is available.
 
 ## Build Information
 
@@ -26,6 +27,10 @@ builds are triggered only when a new Ninja release is available.
 ### macOS
 
 * Built only for Apple Silicon (aarch64), targeting macOS 11.0 (Big Sur) and later.
+
+### FreeBSD
+
+* Built only for x86_64, targeting FreeBSD 13.5 and later.
 
 ## Precompiled Binaries
 
@@ -67,6 +72,12 @@ curl -sSL https://github.com/prepkg/ninja/releases/latest/download/ninja-aarch64
 
 ```shell
 curl -sSL https://github.com/prepkg/ninja/releases/latest/download/ninja-aarch64-macos-clang.tar.gz | sudo tar xz -C /usr/local/bin
+```
+
+### FreeBSD
+
+```shell
+curl -sSL https://github.com/prepkg/ninja/releases/latest/download/ninja-x86_64-freebsd-clang.tar.gz | sudo tar xz -C /usr/local/bin
 ```
 
 ## Compilation
@@ -148,6 +159,32 @@ git clone https://github.com/prepkg/ninja.git && cd ninja
 
 ```shell
 ./scripts/macos/compile.sh
+```
+
+After compilation, the `tar.gz` will be available in the `build` directory.
+
+### FreeBSD
+
+#### Requirements
+
+* curl
+* Git
+* CMake
+* Ninja
+* re2c
+
+#### Instructions
+
+* Clone the repository:
+
+```shell
+git clone https://github.com/prepkg/ninja.git && cd ninja
+```
+
+* Build the application:
+
+```shell
+./scripts/freebsd/compile.sh
 ```
 
 After compilation, the `tar.gz` will be available in the `build` directory.
