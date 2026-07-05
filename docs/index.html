@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Precompiled Ninja binaries for Linux, Windows, macOS, and FreeBSD</title>
+    <meta name="description"
+          content="Always up-to-date Ninja binaries for Linux, Windows, macOS, and FreeBSD - just download and use it.">
+    <link rel="icon"
+          href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A5%B7%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+    <div class="nav-inner">
+        <a class="brand" href="https://github.com/ninja-build/ninja">
+            <svg class="brand-star" viewBox="-150 -150 300 300" width="26" height="26" aria-hidden="true">
+                <g transform="rotate(20)">
+                    <path d="M0,-130 L33.9,-33.9 L130,0 L33.9,33.9 L0,130 L-33.9,33.9 L-130,0 L-33.9,-33.9 Z"
+                          fill="url(#navStar)"/>
+                </g>
+                <defs>
+                    <linearGradient id="navStar" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#7c3aed"/>
+                        <stop offset="100%" stop-color="#06b6d4"/>
+                    </linearGradient>
+                </defs>
+            </svg>
+            <span class="brand-name">prepkg/<strong>ninja</strong></span>
+        </a>
+        <nav class="nav-links">
+            <a href="https://github.com/prepkg/ninja">GitHub</a>
+            <a href="https://github.com/prepkg/ninja/releases">Releases</a>
+        </nav>
+    </div>
+</header>
+<main>
+    <section class="hero">
+        <svg class="hero-star" viewBox="-150 -150 300 300" width="96" height="96" aria-hidden="true">
+            <g transform="rotate(20)">
+                <path d="M0,-130 L33.9,-33.9 L130,0 L33.9,33.9 L0,130 L-33.9,33.9 L-130,0 L-33.9,-33.9 Z"
+                      fill="url(#heroStar)"/>
+            </g>
+            <defs>
+                <linearGradient id="heroStar" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#7c3aed"/>
+                    <stop offset="100%" stop-color="#06b6d4"/>
+                </linearGradient>
+            </defs>
+        </svg>
+        <h1>ninja</h1>
+        <p class="tagline">
+            🚀️ Always up-to-date <a href="https://github.com/ninja-build/ninja">Ninja</a> binaries for Linux, Windows,
+            macOS, and FreeBSD - just download and use it.
+        </p>
+        <div class="cta">
+            <a class="btn btn-primary" href="#install">Get Started</a>
+            <a class="btn btn-secondary" href="https://github.com/prepkg/ninja">View on GitHub</a>
+        </div>
+        <div class="badges">
+            <a href="https://github.com/prepkg/ninja/releases/latest"><img
+                    src="https://img.shields.io/github/v/release/prepkg/ninja" alt="GitHub Release"></a>
+            <a href="https://github.com/prepkg/ninja/releases"><img
+                    src="https://img.shields.io/github/downloads/prepkg/ninja/total" alt="Downloads"></a>
+            <a href="https://github.com/prepkg/ninja/blob/master/LICENSE"><img
+                    src="https://img.shields.io/github/license/prepkg/ninja" alt="License"></a>
+            <a href="https://github.com/prepkg/ninja/actions/workflows/linux.yaml"><img
+                    src="https://github.com/prepkg/ninja/actions/workflows/linux.yaml/badge.svg" alt="Linux"></a>
+            <a href="https://github.com/prepkg/ninja/actions/workflows/windows.yaml"><img
+                    src="https://github.com/prepkg/ninja/actions/workflows/windows.yaml/badge.svg" alt="Windows"></a>
+            <a href="https://github.com/prepkg/ninja/actions/workflows/macos.yaml"><img
+                    src="https://github.com/prepkg/ninja/actions/workflows/macos.yaml/badge.svg" alt="macOS"></a>
+            <a href="https://github.com/prepkg/ninja/actions/workflows/freebsd.yaml"><img
+                    src="https://github.com/prepkg/ninja/actions/workflows/freebsd.yaml/badge.svg" alt="FreeBSD"></a>
+        </div>
+    </section>
+
+    <section id="install" class="install">
+        <h2>Install</h2>
+
+        <div class="tabs" role="tablist">
+            <button class="tab active" data-os="linux" role="tab" aria-selected="true">Linux</button>
+            <button class="tab" data-os="windows" role="tab" aria-selected="false">Windows</button>
+            <button class="tab" data-os="macos" role="tab" aria-selected="false">macOS</button>
+            <button class="tab" data-os="freebsd" role="tab" aria-selected="false">FreeBSD</button>
+        </div>
+
+        <div class="panel active" data-panel="linux">
+            <div class="arch-toggle" id="linux-targets">
+                <button class="arch-btn active" data-value="x86_64-linux-gnu">x86_64-linux-gnu</button>
+                <button class="arch-btn" data-value="x86_64-linux-musl">x86_64-linux-musl</button>
+                <button class="arch-btn" data-value="aarch64-linux-gnu">aarch64-linux-gnu</button>
+                <button class="arch-btn" data-value="aarch64-linux-musl">aarch64-linux-musl</button>
+                <button class="arch-btn" data-value="arm-linux-gnueabi">arm-linux-gnueabi</button>
+                <button class="arch-btn" data-value="riscv64-linux-gnu">riscv64-linux-gnu</button>
+            </div>
+            <p class="hint">The command installs Ninja to <code>/usr/local/bin</code>. Replace it with a different path
+                if needed.</p>
+            <div class="code-block">
+                <code id="linux-cmd">curl -sSL https://github.com/prepkg/ninja/releases/latest/download/ninja-x86_64-linux-gnu.tar.gz \
+  | sudo tar xz -C /usr/local/bin</code>
+                <button class="copy-btn" data-target="linux-cmd">Copy</button>
+            </div>
+        </div>
+
+        <div class="panel" data-panel="windows">
+            <div class="arch-toggle" id="windows-targets">
+                <button class="arch-btn active" data-arch="x86_64">x86_64</button>
+                <button class="arch-btn" data-arch="aarch64">aarch64</button>
+            </div>
+            <p class="hint">The command installs Ninja in the current directory. Replace <code>.\</code> with a
+                different path if needed.</p>
+            <div class="code-block">
+                <code id="windows-cmd">curl -sSL https://github.com/prepkg/ninja/releases/latest/download/ninja-x86_64-windows-msvc.tar.gz \
+  | tar xz -C .\</code>
+                <button class="copy-btn" data-target="windows-cmd">Copy</button>
+            </div>
+        </div>
+
+        <div class="panel" data-panel="macos">
+            <p class="hint">The command installs Ninja to <code>/usr/local/bin</code>. Replace it with a different path
+                if needed.</p>
+            <div class="code-block">
+                <code id="macos-cmd">curl -sSL https://github.com/prepkg/ninja/releases/latest/download/ninja-aarch64-macos-clang.tar.gz \
+  | sudo tar xz -C /usr/local/bin</code>
+                <button class="copy-btn" data-target="macos-cmd">Copy</button>
+            </div>
+        </div>
+
+        <div class="panel" data-panel="freebsd">
+            <p class="hint">The command installs Ninja to <code>/usr/local/bin</code>. Replace it with a different path
+                if needed.</p>
+            <div class="code-block">
+                <code id="freebsd-cmd">curl -sSL https://github.com/prepkg/ninja/releases/latest/download/ninja-x86_64-freebsd-clang.tar.gz \
+  | sudo tar xz -C /usr/local/bin</code>
+                <button class="copy-btn" data-target="freebsd-cmd">Copy</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="why">
+        <h2>Why?</h2>
+        <div class="cards">
+            <div class="card">
+                <h3>Outdated distro packages</h3>
+                <p>Many Linux distributions ship outdated Ninja versions through their package managers, sometimes years
+                    behind upstream.</p>
+            </div>
+            <div class="card">
+                <h3>Limited official releases</h3>
+                <p>The official Ninja releases only ship a single binary per platform. This repository builds and
+                    publishes Ninja for a much wider range of platforms and architectures, so you don't have to build it
+                    yourself.</p>
+            </div>
+            <div class="card">
+                <h3>Always up to date</h3>
+                <p>GitHub CI workflows rebuild and publish Ninja automatically whenever a new version is released
+                    upstream.</p>
+            </div>
+            <div class="card">
+                <h3>No extra dependencies</h3>
+                <p>Windows binaries statically link the MSVC runtime and musl-based Linux binaries are fully static, so
+                    there's no separate runtime to install. The remaining builds only depend on base system libraries
+                    that
+                    are already present on the OS.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="platforms">
+        <h2>Supported Platforms</h2>
+        <table>
+            <thead>
+            <tr>
+                <th>Platform</th>
+                <th>Architectures</th>
+                <th>Notes</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>Linux</td>
+                <td>x86_64, aarch64, arm, riscv64</td>
+                <td>GNU targets are dynamically linked with an older glibc version;<br>musl targets are fully statically
+                    linked.
+                </td>
+            </tr>
+            <tr>
+                <td>Windows</td>
+                <td>x86_64, aarch64</td>
+                <td>Statically linked with the MSVC runtime (<code>/MT</code>).</td>
+            </tr>
+            <tr>
+                <td>macOS</td>
+                <td>aarch64</td>
+                <td>Targeting macOS 11.0 (Big Sur) and later.</td>
+            </tr>
+            <tr>
+                <td>FreeBSD</td>
+                <td>x86_64</td>
+                <td>Targeting FreeBSD 13.5 and later.</td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+<footer>
+    <p>Linux binaries are built with the <a href="https://github.com/prepkg/gcc-toolchain">GCC Toolchain</a>. Released
+        under the MIT License.</p>
+    <p><a href="https://github.com/prepkg/ninja">github.com/prepkg/ninja</a></p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
