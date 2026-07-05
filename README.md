@@ -21,9 +21,16 @@ build process: pipelines run daily, but new builds are triggered only when a new
 
 ## Why?
 
-* Many Linux distributions ship outdated Ninja versions through their package managers, sometimes years behind upstream.
-* The official Ninja releases only ship a single binary per platform. This repository builds and publishes Ninja for a
-  much wider range of platforms and architectures, so you don't have to build it yourself.
+* **Outdated distro packages.** Many Linux distributions ship outdated Ninja versions through their package managers,
+  sometimes years behind upstream.
+* **Limited official releases.** The official Ninja releases only ship a single binary per platform. This repository
+  builds and publishes Ninja for a much wider range of platforms and architectures, so you don't have to build it
+  yourself.
+* **Always up to date.** GitHub CI workflows rebuild and publish Ninja automatically whenever a new version is released
+  upstream.
+* **No extra dependencies.** Windows binaries statically link the MSVC runtime and musl-based Linux binaries are fully
+  static, so there's no separate runtime to install. The remaining builds only depend on base system libraries that are
+  already present on the OS.
 
 ## Build Information
 
@@ -55,6 +62,8 @@ downloaded from the [releases page](https://github.com/prepkg/ninja/releases).
 Replace `<target>` with one of: `x86_64-linux-gnu`, `x86_64-linux-musl`, `aarch64-linux-gnu`, `aarch64-linux-musl`,
 `arm-linux-gnueabi`, `riscv64-linux-gnu`.
 
+The command installs Ninja to `/usr/local/bin`. Replace it with a different path if needed.
+
 ```shell
 curl -sSL https://github.com/prepkg/ninja/releases/latest/download/ninja-<target>.tar.gz | sudo tar xz -C /usr/local/bin
 ```
@@ -67,7 +76,7 @@ curl -sSL https://github.com/prepkg/ninja/releases/latest/download/ninja-x86_64-
 
 ### Windows
 
-The command installs Ninja in the current directory (`.\`). Replace `.\` with a different path if needed.
+The command installs Ninja in the current directory. Replace `.\` with a different path if needed.
 
 * x86_64
 
@@ -83,11 +92,15 @@ curl -sSL https://github.com/prepkg/ninja/releases/latest/download/ninja-aarch64
 
 ### macOS
 
+The command installs Ninja to `/usr/local/bin`. Replace it with a different path if needed.
+
 ```shell
 curl -sSL https://github.com/prepkg/ninja/releases/latest/download/ninja-aarch64-macos-clang.tar.gz | sudo tar xz -C /usr/local/bin
 ```
 
 ### FreeBSD
+
+The command installs Ninja to `/usr/local/bin`. Replace it with a different path if needed.
 
 ```shell
 curl -sSL https://github.com/prepkg/ninja/releases/latest/download/ninja-x86_64-freebsd-clang.tar.gz | sudo tar xz -C /usr/local/bin
