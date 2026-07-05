@@ -10,12 +10,20 @@
 
 > 🚀️ Always up-to-date [Ninja](https://github.com/ninja-build/ninja) binaries for Linux, Windows, macOS, and FreeBSD - just download and use it.
 
+> ⭐ If you find this repository useful, please consider giving it a star.
+
 The Linux binaries are compiled with the [GCC Toolchain](https://github.com/prepkg/gcc-toolchain) targeting older glibc
 versions and musl, ensuring compatibility across a wide range of Linux distributions. The Windows binaries are compiled
 with MSVC and statically linked against the MSVC runtime, so the Visual C++ Redistributable is not required to run them.
 The macOS binaries are compiled with Clang for Apple Silicon (aarch64), targeting macOS 11.0 (Big Sur) and later. The
 FreeBSD binaries are compiled with Clang targeting FreeBSD 13.5 and later. GitHub CI workflows are used to automate the
 build process: pipelines run daily, but new builds are triggered only when a new Ninja release is available.
+
+## Why?
+
+* Many Linux distributions ship outdated Ninja versions through their package managers, sometimes years behind upstream.
+* The official Ninja releases only ship a single binary per platform. This repository builds and publishes Ninja for a
+  much wider range of platforms and architectures, so you don't have to build it yourself.
 
 ## Build Information
 
