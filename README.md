@@ -2,15 +2,20 @@
 
 [![GitHub Release](https://img.shields.io/github/v/release/prepkg/ninja)](https://github.com/prepkg/ninja/releases/latest)
 [![License](https://img.shields.io/github/license/prepkg/ninja)](https://github.com/prepkg/ninja/blob/master/LICENSE)
+[![Downloads](https://img.shields.io/github/downloads/prepkg/ninja/total)](https://github.com/prepkg/ninja/releases)
+[![Linux](https://github.com/prepkg/ninja/actions/workflows/linux.yaml/badge.svg)](https://github.com/prepkg/ninja/actions/workflows/linux.yaml)
+[![Windows](https://github.com/prepkg/ninja/actions/workflows/windows.yaml/badge.svg)](https://github.com/prepkg/ninja/actions/workflows/windows.yaml)
+[![macOS](https://github.com/prepkg/ninja/actions/workflows/macos.yaml/badge.svg)](https://github.com/prepkg/ninja/actions/workflows/macos.yaml)
+[![FreeBSD](https://github.com/prepkg/ninja/actions/workflows/freebsd.yaml/badge.svg)](https://github.com/prepkg/ninja/actions/workflows/freebsd.yaml)
 
-This repository provides precompiled [Ninja](https://github.com/ninja-build/ninja) binaries for Linux, Windows,
-macOS, and FreeBSD. The Linux binaries are compiled with the [GCC Toolchain](https://github.com/prepkg/gcc-toolchain)
-targeting older glibc versions and musl, ensuring compatibility across a wide range of Linux distributions. The
-Windows binaries are compiled with MSVC and statically linked against the MSVC runtime, so the Visual C++
-Redistributable is not required to run them. The macOS binaries are compiled with Clang for Apple Silicon (aarch64),
-targeting macOS 11.0 (Big Sur) and later. The FreeBSD binaries are compiled with Clang targeting FreeBSD 13.5 and later.
-GitHub CI workflows are used to automate the build process: pipelines run daily, but new builds are triggered only when
-a new Ninja release is available.
+> 🚀️ Always up-to-date [Ninja](https://github.com/ninja-build/ninja) binaries for Linux, Windows, macOS, and FreeBSD - just download and use it.
+
+The Linux binaries are compiled with the [GCC Toolchain](https://github.com/prepkg/gcc-toolchain) targeting older glibc
+versions and musl, ensuring compatibility across a wide range of Linux distributions. The Windows binaries are compiled
+with MSVC and statically linked against the MSVC runtime, so the Visual C++ Redistributable is not required to run them.
+The macOS binaries are compiled with Clang for Apple Silicon (aarch64), targeting macOS 11.0 (Big Sur) and later. The
+FreeBSD binaries are compiled with Clang targeting FreeBSD 13.5 and later. GitHub CI workflows are used to automate the
+build process: pipelines run daily, but new builds are triggered only when a new Ninja release is available.
 
 ## Build Information
 
