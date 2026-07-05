@@ -1,0 +1,56 @@
+<svg width="1280" height="640" viewBox="0 0 1280 640" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d1117"/>
+      <stop offset="100%" stop-color="#161b22"/>
+    </linearGradient>
+    <linearGradient id="star" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7c3aed"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#06b6d4" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1280" height="640" fill="url(#bg)"/>
+
+  <circle cx="260" cy="320" r="220" fill="url(#glow)"/>
+
+  <g transform="rotate(20 260 320)">
+    <path d="M260,190 L293.9,286.1 L390,320 L293.9,353.9 L260,450 L226.1,353.9 L130,320 L226.1,286.1 Z"
+          fill="url(#star)" stroke="#0d1117" stroke-width="4"/>
+    <circle cx="260" cy="320" r="16" fill="#0d1117"/>
+  </g>
+
+  <text x="480" y="250" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"
+        font-size="28" font-weight="600" letter-spacing="4" fill="#8b949e">PREPKG</text>
+
+  <text x="478" y="330" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace"
+        font-size="92" font-weight="800" fill="#f0f6fc">ninja</text>
+
+  <text font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="30" fill="#8b949e">
+    <tspan x="480" y="392">Precompiled binaries for Linux, Windows,</tspan>
+    <tspan x="480" y="432">macOS &amp; FreeBSD - always up to date</tspan>
+  </text>
+
+  <g font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="600">
+    <g>
+      <rect x="480" y="480" width="140" height="56" rx="28" fill="#21262d" stroke="#30363d"/>
+      <text x="550" y="516" text-anchor="middle" fill="#e6edf3">Linux</text>
+    </g>
+    <g>
+      <rect x="636" y="480" width="160" height="56" rx="28" fill="#21262d" stroke="#30363d"/>
+      <text x="716" y="516" text-anchor="middle" fill="#e6edf3">Windows</text>
+    </g>
+    <g>
+      <rect x="812" y="480" width="150" height="56" rx="28" fill="#21262d" stroke="#30363d"/>
+      <text x="887" y="516" text-anchor="middle" fill="#e6edf3">macOS</text>
+    </g>
+    <g>
+      <rect x="978" y="480" width="160" height="56" rx="28" fill="#21262d" stroke="#30363d"/>
+      <text x="1058" y="516" text-anchor="middle" fill="#e6edf3">FreeBSD</text>
+    </g>
+  </g>
+</svg>
