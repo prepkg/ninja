@@ -13,6 +13,7 @@ process: pipelines run daily, but new builds are triggered only when a new Ninja
 * GNU targets are dynamically linked with an older glibc version; musl targets are fully statically linked.
   For details, see the [GCC Toolchain](https://github.com/prepkg/gcc-toolchain).
 * Statically linked with libstdc++ and libgcc.
+* Built with Link Time Optimization (LTO).
 
 ## Precompiled Binaries
 

@@ -1,9 +1,11 @@
 #!/bin/bash
+set -eo pipefail
 
-VERSION=$(curl -s https://api.github.com/repos/ninja-build/ninja/releases/latest | grep -Po '"tag_name": "\Kv[0-9.]+')
+APP=$(pwd)
+mkdir -p $APP/build /tmp/ninja
 
-git clone https://github.com/ninja-build/ninja.git --depth=1 --branch=$VERSION /tmp/ninja
-mkdir -p /app/build
+VERSION=$(basename $(curl -sILo /dev/null -w '%{url_effective}' https://github.com/ninja-build/ninja/releases/latest))
+curl -sSL https://github.com/ninja-build/ninja/archive/refs/tags/$VERSION.tar.gz | tar xz --strip-components=1 -C /tmp/ninja
 
 TOOLCHAINS=(
   'x86_64-linux-gnu'
@@ -15,12 +17,13 @@ TOOLCHAINS=(
 )
 
 for toolchain in "${TOOLCHAINS[@]}"; do
+{
+  echo $VERSION
   export CXX=/opt/$toolchain/bin/$toolchain-g++
 
-  LINKER_FLAGS=$([[ $toolchain == *musl* ]] && echo '-static')
+  LINKER_FLAGS=$([[ $toolchain == *musl* ]] && echo '-static' || true)
 
-  cd /tmp/ninja
-  rm -rf build
+  cd /tmp/ninja && rm -rf build
   cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_INSTALL_PREFIX=build/install \
     -DCMAKE_INSTALL_BINDIR='.' \
@@ -29,5 +32,6 @@ for toolchain in "${TOOLCHAINS[@]}"; do
   cmake --build build -j$(nproc)
   cmake --install build --strip
 
-  cd build/install && tar czf /app/build/ninja-$toolchain.tar.gz ninja
+  cd build/install && tar czf $APP/build/ninja-$toolchain.tar.gz ninja
+} 2>&1 | tee $APP/build/ninja-$toolchain.txt
 done
