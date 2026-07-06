@@ -94,7 +94,7 @@ main {
     padding: 96px 0 64px;
 }
 
-.hero-star {
+.hero-icon {
     margin-bottom: 24px;
 }
 
@@ -168,38 +168,6 @@ section h2 {
     border-top: 1px solid var(--border);
 }
 
-.tabs {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    margin-bottom: 24px;
-}
-
-.tab {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    color: var(--text-muted);
-    padding: 8px 18px;
-    border-radius: 999px;
-    font-size: 0.875rem;
-    font-weight: 600;
-    cursor: pointer;
-}
-
-.tab.active {
-    background: linear-gradient(135deg, var(--accent-start), var(--accent-end));
-    color: #fff;
-    border-color: transparent;
-}
-
-.panel {
-    display: none;
-}
-
-.panel.active {
-    display: block;
-}
-
 .arch-toggle {
     display: flex;
     flex-wrap: wrap;
@@ -223,6 +191,39 @@ section h2 {
     border-color: var(--accent-end);
 }
 
+.tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+}
+
+.tab {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    padding: 8px 18px;
+    border-radius: 999px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.tab.active {
+    background: linear-gradient(135deg, var(--accent-start), var(--accent-end));
+    color: #fff;
+    padding: 9px 19px;
+    border: none;
+}
+
+.panel {
+    display: none;
+}
+
+.panel.active {
+    display: block;
+}
+
 .hint {
     color: var(--text-muted);
     font-size: 0.8125rem;
@@ -242,7 +243,7 @@ section h2 {
 }
 
 .code-block code {
-    font-size: 0.8125rem;
+    font-size: 0.75rem;
     color: #a5d6ff;
     white-space: pre;
 }
@@ -291,7 +292,7 @@ section h2 {
     font-size: 0.875rem;
 }
 
-.platforms {
+.supported {
     padding: 48px 0 64px;
     border-top: 1px solid var(--border);
 }
