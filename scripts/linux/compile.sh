@@ -13,7 +13,9 @@ TOOLCHAINS=(
   'aarch64-linux-gnu'
   'aarch64-linux-musl'
   'arm-linux-gnueabi'
+  'arm-linux-musleabi'
   'riscv64-linux-gnu'
+  'riscv64-linux-musl'
 )
 
 for toolchain in "${TOOLCHAINS[@]}"; do

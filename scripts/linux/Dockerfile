@@ -9,7 +9,9 @@ RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install --no-instal
     && curl -sSL https://github.com/prepkg/gcc-toolchain/releases/latest/download/gcc-aarch64-linux-gnu.tar.gz | tar xz -C /opt \
     && curl -sSL https://github.com/prepkg/gcc-toolchain/releases/latest/download/gcc-aarch64-linux-musl.tar.gz | tar xz -C /opt \
     && curl -sSL https://github.com/prepkg/gcc-toolchain/releases/latest/download/gcc-arm-linux-gnueabi.tar.gz | tar xz -C /opt \
+    && curl -sSL https://github.com/prepkg/gcc-toolchain/releases/latest/download/gcc-arm-linux-musleabi.tar.gz | tar xz -C /opt \
     && curl -sSL https://github.com/prepkg/gcc-toolchain/releases/latest/download/gcc-riscv64-linux-gnu.tar.gz | tar xz -C /opt \
+    && curl -sSL https://github.com/prepkg/gcc-toolchain/releases/latest/download/gcc-riscv64-linux-musl.tar.gz | tar xz -C /opt \
     && rm -rf /var/lib/apt/lists/*
 
 ENTRYPOINT ["/bin/bash"]

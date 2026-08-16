@@ -60,7 +60,7 @@ downloaded from the [releases page](https://github.com/prepkg/ninja/releases).
 ### Linux
 
 Replace `<target>` with one of: `x86_64-linux-gnu`, `x86_64-linux-musl`, `aarch64-linux-gnu`, `aarch64-linux-musl`,
-`arm-linux-gnueabi`, `riscv64-linux-gnu`.
+`arm-linux-gnueabi`, `arm-linux-musleabi`, `riscv64-linux-gnu`, `riscv64-linux-musl`.
 
 The command installs Ninja to `/usr/local/bin`. Replace it with a different path if needed.
 
